@@ -1,25 +1,44 @@
-# shelfMaker
-It makes simple laser-cuttable shelves.
+# shelf-maker
 
-Please see the wiki. If for some reason it's not there, here's a plain text version.
+[![CI](https://github.com/emv-dev/shelf-maker/actions/workflows/ci.yml/badge.svg)](https://github.com/emv-dev/shelf-maker/actions/workflows/ci.yml)
 
-Welcome to the shelfMaker wiki!
+Generates laser-cutter files for a slot-together shelf or divider box from five numbers:
+depth, width, shelf height, material thickness and number of shelves. Every joint is a
+half-depth cross slot, so the parts press-fit together without screws or glue.
 
-This program is designed to take in 5 parameters that describe your shelf, or divider box, if you're using this to sort the clothes in your drawers Marie Kondo style. The reason this is so nice is that it allows one to make shelves for happenstance cases. Like when you have some plywood that's of a different thickness than what you used last time. Or you have different sized electronics boxes this time.
+I wrote it at MIT to build racks sized to whatever electronics and plywood offcuts were on
+hand, since remeasuring a CAD model for every new sheet thickness got old fast.
 
-## Dependencies
+![Backbone and divider outlines](docs/parts.png)
 
-python 2.7
+<img src="imgs/IMG_1708.jpg" alt="A shelf cut with shelf-maker holding lab electronics" width="420"/>
 
-[dxfwrite 1.2.1](https://pypi.org/project/dxfwrite/) -- use `sudo pip install dxfwrite`
+## Use
 
-argparser
+```bash
+pip install -r requirements.txt
+python shelf_maker.py 200 300 120 6 3 -o rack --svg
+```
 
-## Usage
+```
+Shelf 300 wide x 200 deep, 3 shelves of 120 in 6 material: 384 tall.
+Cut 2 x backbone and 4 x divider.
+Wrote rack_divider.dxf, rack_divider.svg, rack_backbone.dxf, rack_backbone.svg
+```
 
-Open up the folder that shelfMaker is in and run
-`python shelfMaker -h` for instructions. It's a CLI interface.
+Each file is a single closed outline in the units you used for the inputs. Run
+`python shelf_maker.py -h` for the details.
 
-## Useful Tips
+## Tip: cut a gauge first
 
-Make a gauge bar yourself so you can ensure tight fits on your plywood pieces for easy assembly, when gluing or not gluing if the fit is good enough for your needs.
+Sheet thickness varies more than the label says. Cut a comb of test slots in a scrap of the
+same sheet and use the one that fits snugly as the thickness.
+
+<img src="imgs/IMG_1749.jpg" alt="A slot-width gauge cut from plywood" width="300"/>
+
+## Tests
+
+```bash
+pip install pytest
+pytest -q   # outlines are closed, slot widths and areas match, DXF and SVG files load
+```
